@@ -42593,29 +42593,15 @@ html body .f2s-ch-login.f2s-ch-login input{min-height:40px!important;height:40px
 /* small desktop: page width */
 html body :is(.f2s-board-page-wrap,.f2s-ch-wrap){box-sizing:border-box;width:100%;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
 /* T5: weekly left, daily right */
-html body [data-board-panel="t5"].active{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
-html body [data-board-panel="t5"] .f2s-t5-subnav{display:none!important}
-html body [data-board-panel="t5"] [data-t5-panel]{display:block!important;min-width:0;margin:0!important}
-html body [data-board-panel="t5"] [data-t5-panel="weekly"]{grid-column:1;grid-row:1}
-html body [data-board-panel="t5"] [data-t5-panel="daily"]{grid-column:2;grid-row:1}
-html body [data-board-panel="t5"] .t5w37-premium-board :is(.t5w37-board-columns,.t5w37-board-row){grid-template-columns:26px minmax(0,1fr) 62px 34px 70px 26px!important;gap:5px!important}
 }
 /* full screen / large desktop */
 @media (min-width:1440px){
 html body :is(.f2s-board-page-wrap,.f2s-ch-wrap){max-width:1360px!important}
-html body [data-board-panel="t5"].active{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-html body [data-board-panel="t5"] .t5w37-premium-board :is(.t5w37-board-columns,.t5w37-board-row){grid-template-columns:32px minmax(0,1fr) 76px 44px 88px 34px!important;gap:8px!important}
 }
 </style>
 <style id="f2s-desktop-fix-3">
 @media (min-width:1000px){
 /* T5: weekly left, daily right; both sidebar items selected */
-html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-board-panel="t5"].active{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;align-items:start}
-html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-board-panel="t5"] .f2s-t5-subnav{display:flex!important}
-html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-board-panel="t5"] [data-t5-panel]{display:block!important;grid-row:1;min-width:0;width:auto!important}
-html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-t5-panel="weekly"]{grid-column:1}
-html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-t5-panel="daily"]{grid-column:2}
-html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage .f2s-t5-subnav button[data-t5-view]{background:rgba(139,216,181,.1)!important;border-color:rgba(160,200,178,.25)!important;color:#eef7f1!important}
 /* profile card: status fills the gap before institution / department */
 html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:14px 24px!important}
 html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl>div:first-child{grid-column:1;grid-row:1/span 2}
