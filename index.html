@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script id="f2s-viewport-fix">(function(){function f(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;m.setAttribute('content','width=device-width, initial-scale=1.0, minimum-scale=1.0');setTimeout(function(){m.setAttribute('content','width=device-width, initial-scale=1.0')},300)}addEventListener('pageshow',f);addEventListener('load',f)})();</script>
 <script>window.__f2sMaxMap=function(a,b){var m=Object.assign({},a||{});Object.keys(b||{}).forEach(function(k){m[k]=Math.max(Number(m[k])||0,Number(b[k])||0)});return m};
 window.__f2sGone=function(d,n){var r=d&&d.removedNames&&Number(d.removedNames[n])||0;return r>0&&r>(d.revivedNames&&Number(d.revivedNames[n])||0)};
 window.__f2sRevive=function(d,n){if(d.removedNames&&d.removedNames[n]){d.revivedNames=d.revivedNames||{};d.revivedNames[n]=Math.max(Date.now(),Number(d.removedNames[n])+1)}};
@@ -74,8 +77,8 @@ window.__f2sMergeGone=function(d,o){d.removedNames=window.__f2sMaxMap(d.removedN
 
 <meta name="f2s-live-audit" content="T5 + Star + FCB fully live; Supabase source of truth; refreshed every 30s; RPC-only public reads">
 <style id="f2ss-subsheet-early-hide">#f2ssSubSheet{display:none}#f2ssSubSheet.open{display:block}</style>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
 
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -734,16 +737,16 @@ window.__f2sMergeGone=function(d,o){d.removedNames=window.__f2sMaxMap(d.removedN
 <title>Fajr to Success (F2S) | Pray • Study • Quran • Discipline</title>
 <meta name="description" content="Build discipline through Salah, Quran and focused study. Join the Fajr to Success community.">
 <meta name="theme-color" content="#080705">
-<link rel="canonical" href="https://fajr2success.cc.cd/">
+<link rel="canonical" href="https://fajr2success.github.io/F2S/">
 
 <!-- Social sharing preview: WhatsApp, Facebook, LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fajr to Success">
 <meta property="og:title" content="Fajr to Success (F2S)">
 <meta property="og:description" content="Pray • Study • Quran • Discipline. Build discipline through Salah, Quran and focused study. Join the F2S community.">
-<meta property="og:url" content="https://fajr2success.cc.cd/">
-<meta property="og:image" content="https://fajr2success.cc.cd/F2S_Professional_OG_Preview_1200x630.jpg">
-<meta property="og:image:secure_url" content="https://fajr2success.cc.cd/F2S_Professional_OG_Preview_1200x630.jpg">
+<meta property="og:url" content="https://fajr2success.github.io/F2S/">
+<meta property="og:image" content="https://fajr2success.github.io/F2S/F2S_Professional_OG_Preview_1200x630.jpg">
+<meta property="og:image:secure_url" content="https://fajr2success.github.io/F2S/F2S_Professional_OG_Preview_1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -753,7 +756,7 @@ window.__f2sMergeGone=function(d,o){d.removedNames=window.__f2sMaxMap(d.removedN
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fajr to Success (F2S)">
 <meta name="twitter:description" content="Pray • Study • Quran • Discipline. Join the F2S community.">
-<meta name="twitter:image" content="https://fajr2success.cc.cd/F2S_Professional_OG_Preview_1200x630.jpg">
+<meta name="twitter:image" content="https://fajr2success.github.io/F2S/F2S_Professional_OG_Preview_1200x630.jpg">
 <meta name="twitter:image:alt" content="Fajr to Success F2S premium black and gold preview">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14602,6 +14605,7 @@ window.addEventListener('click',e=>{if(!m.classList.contains('open'))return;
   pendingDest=null;
   /* Signed out on app open: always land on Home (password-recovery links excepted). */
   if(!state.loggedIn&&!bootHandled&&!isRecoveryUrl()&&currentPage()!=='home'){bootHandled=true;history.replaceState({f2sType:'page',f2sPage:'home'},'','#/home');window.__f2sCurrentPage='home';shell.classList.remove('show');document.body.classList.remove('f2s-challenge-open','f2s-board-page');window.dispatchEvent(new PopStateEvent('popstate',{state:{f2sType:'page',f2sPage:'home'}}));updateNav();publishAuth();return}
+  if(state.loggedIn&&!bootHandled&&window.innerWidth>=1000&&currentPage()==='home'&&!isRecoveryUrl()&&!/access_token=/.test(location.hash)){bootHandled=true;publishAuth();setTimeout(()=>openDest('study'),0);return}
   bootHandled=true;enforceGate();publishAuth()}
  function currentPage(){var h=location.hash||'';if(h.includes('access_token=')||h.includes('type=recovery')||h.includes('type=signup')||h.includes('refresh_token='))return 'home';return (h.replace(/^#\/?/,'').split(/[?&]/)[0]||'home').split('/')[0]}
  function route(dest){more.classList.remove('open');if(GATED_DESTS.has(dest)&&!state.loggedIn){pendingDest=dest;if(authReady)toast('Sign in to continue');dest='profile'}if(dest!=='leaderboard')document.body.classList.remove('f2s-board-page');if(dest==='challenge'||dest==='profile'){const next='#/'+dest;history.pushState({f2sType:'page',f2sPage:dest,f2sFrom:currentPage()},'',next);window.__f2sCurrentPage=dest;showRoute(dest);return}
@@ -16260,8 +16264,8 @@ async function refreshGlobalCalendarView(){
   fcbShare?.addEventListener('click',async()=>{
     const code=String(fcbCode?.textContent||'').trim();
     if(!code||code==='Your FCB invite code will appear here')return;
-    const inviteUrl=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','appassets.androidplatform.net'].includes(location.hostname)?location.origin+location.pathname.replace(/[^\/]*\.html$/,''):'https://fajr2success.cc.cd/';
-    const apkUrl='https://github.com/fajr2success/F2S/releases/latest/download/F2S.apk'; // change only this if the APK moves
+    const inviteUrl=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','appassets.androidplatform.net'].includes(location.hostname)?location.origin+location.pathname.replace(/[^\/]*\.html$/,''):'https://fajr2success.github.io/F2S/';
+    const apkUrl='https://github.com/Sadek-Ahmed-Raj/f2s-app/releases/latest/download/F2S.apk'; // change only this if the APK moves
     const message=`Assalamu Alaikum! 🌙
 
 I’m inviting you to join Fajr to Success (F2S) — a community to grow together through Salah, Qur’an and productive study.
@@ -21150,7 +21154,7 @@ body.f2s-feed-exclusive #f2sMoreMenu{z-index:2147482000!important}
           <div class="f2s-install-benefit"><span>◈</span>App-like feel</div>
           <div class="f2s-install-benefit"><span>✓</span>Stay connected</div>
         </div>
-        <a class="f2s-install-primary f2s-install-apk" href="https://github.com/fajr2success/F2S/releases/latest/download/F2S.apk" style="display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;text-decoration:none"><span>↓</span> Install F2S App</a>
+        <a class="f2s-install-primary f2s-install-apk" href="https://github.com/Sadek-Ahmed-Raj/f2s-app/releases/latest/download/F2S.apk" style="display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;text-decoration:none"><span>↓</span> Install F2S App</a>
         <button type="button" class="f2s-install-pwa" style="display:block;width:100%;margin-top:12px;padding:11px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:transparent;color:#8b8d92;font:600 13px Inter,sans-serif">Add to Home Screen</button>
         <p style="margin:8px 4px 0;font:400 11.5px/1.5 Inter,sans-serif;color:#7c7e84;text-align:center">The Home Screen version has limited features. For app blocking, home screen widgets and reliable timer alerts, we recommend installing the F2S App.</p>
         <button type="button" class="f2s-install-later">Maybe Later</button>
@@ -23570,7 +23574,7 @@ async function requireFeedAccount(){
   return session;
  }
  async function migrateLegacyAdminComposerPosts(session){try{if(!session?.user?.id||!window.f2sSupabase)return;const marker='f2s_admin_composer_migrated_v1',done=new Set(read(marker,[])),legacy=read(POSTS,[]).filter(p=>(p?.officialF2S||p?.source==='F2S Admin Post')&&String(p.id||'').startsWith('f2s-admin-')&&!done.has(String(p.id)));if(!legacy.length)return;const sb=window.f2sSupabase,check=await sb.rpc('f2s_is_app_admin');if(check.error||check.data!==true)return;for(const p of legacy){const name=String(p.name||'F2S Admin'),anonymous=!!p.anonymous||name.toLowerCase()==='anonymous f2sian',payload={author_id:session.user.id,author_name:anonymous?'Anonymous F2Sian':name,author_f2s_id:anonymous?'':String(p.idText||''),group_name:'F2sians',post_type:['voice','question','teli','vote','update','simple'].includes(String(p.type||'').toLowerCase())?String(p.type).toLowerCase():'simple',body:String(p.text||''),anonymous,pinned:!!p.pinned,visibility:'published'};if(!payload.body.trim())continue;const ins=await sb.from('f2s_community_posts').insert(payload).select('id').single();if(ins.error){console.warn('[F2S] Legacy Admin Composer migration paused:',ins.error.message||ins.error);break}done.add(String(p.id));write(marker,[...done]);write(POSTS,read(POSTS,[]).filter(localPost=>String(localPost.id)!==String(p.id)));}}catch(e){console.warn('[F2S] Legacy Admin Composer migration failed:',e?.message||e)}}
- async function loadSupabaseFeed(force){if(!window.f2sSupabase||feedSyncing||(!force&&Date.now()-feedLastSync<12000))return;feedSyncing=true;try{const session=await feedSession();feedUserId=session?.user?.id||null;feedProfile=null;feedAdmin=false;if(session){const [pr,ar]=await Promise.all([window.f2sSupabase.from('f2s_member_profiles').select('display_name,f2s_id,group_name').eq('user_id',session.user.id).maybeSingle(),window.f2sSupabase.rpc('f2s_is_app_admin')]);if(!pr.error&&pr.data)feedProfile={name:pr.data.display_name||'F2Sian',id:pr.data.f2s_id||'',group:pr.data.group_name||'F2sians'};feedAdmin=!ar.error&&ar.data===true;if(feedAdmin)await migrateLegacyAdminComposerPosts(session);}const r=await window.f2sSupabase.rpc('get_f2s_community_posts');if(r.error)throw r.error;const rows=Array.isArray(r.data)?r.data:[];remoteCommunityPosts=rows.map(x=>({id:String(x.id),type:['update','question','voice','teli','vote','simple'].includes(String(x.post_type||'').toLowerCase())?String(x.post_type).toLowerCase():'voice',name:x.anonymous?'Anonymous F2Sian':(String(x.author_name??x.user_name??x.name??'').trim()||'F2Sian'),idText:x.anonymous?'':String(x.author_f2s_id??x.f2s_id??x.id_text??''),groupName:x.group_name||'',text:x.body||'',createdAt:x.created_at||'',updatedAt:x.updated_at||'',anonymous:!!x.anonymous,pinned:!!x.pinned,source:x.post_type==='update'?'Official F2S Announcement':'Community post',ownerKey:x.is_mine?profile().key:'__remote_other__',cloud:true}));const feedEngagementPosts=getPosts().filter(p=>p.cloud||p.editorial||/^(voice-static-|qna-static-|voice-editorial-|qna-editorial-)/.test(String(p.id))||/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(String(p.id)));const keyMap={};feedEngagementPosts.forEach(p=>{const displayKey=String(p.id),dbKey=displayKey.replace(/^(?:qna|voice)-editorial-/,'').replace(/^(?:qna|voice)-static-/,'');if(dbKey)keyMap[dbKey]=displayKey});const keys=[...new Set(Object.keys(keyMap))];if(keys.length){const eng=await window.f2sSupabase.rpc('get_f2s_feed_engagement',{p_post_keys:keys});if(!eng.error&&Array.isArray(eng.data)){const likes=read(LIKES,{}),answers=read(ANS,{}),me=profile().key;eng.data.forEach(x=>{const dbKey=String(x.post_key),key=keyMap[dbKey]||dbKey,n=Math.max(0,Number(x.like_count)||0),viewer=!!x.viewer_loved;likes[key]=Array.from({length:n},(_,i)=>viewer&&i===0?me:'cloud-like-'+i);answers[key]=(Array.isArray(x.comments)?x.comments:[]).map(c=>({commentId:c.id,name:c.author_name||'F2Sian',id:c.author_f2s_id||'',memberLabel:!String(c.author_f2s_id||'').trim()&&String(c.author_name||'').trim().toLowerCase()!=='anonymous f2sian',text:c.body||'',createdAt:c.created_at||'',ownerKey:c.is_mine?me:'__remote_other__',cloud:true}));});write(LIKES,likes);write(ANS,answers)}}let sharedLocalPosts=getPosts().filter(p=>p.systemGeneratedDaily||p.officialF2S).map(p=>String(p.id));sharedLocalPosts=[...new Set(sharedLocalPosts.flatMap(k=>{const t='f2s-daily-teli-';if(!k.startsWith(t))return [k];const base=Date.parse(k.slice(t.length)+'T12:00:00Z'),out=[];for(let w=0;w<52;w++){const d=new Date(base-w*604800000),x=d.toISOString().slice(0,10);out.push(t+x);if(d.getUTCDay()===3)out.push('f2s-daily-dhikr-'+x)}return out}))];if(sharedLocalPosts.length){const sr=await window.f2sSupabase.rpc('get_f2s_system_post_reactions',{p_post_keys:sharedLocalPosts});if(!sr.error&&Array.isArray(sr.data)){const likes=read(LIKES,{}),me=profile().key;sharedLocalPosts.forEach(k=>{if(k.startsWith('f2s-daily-'))delete likes[k]});sr.data.forEach(x=>{const k=String(x.post_key),n=Math.max(0,Number(x.like_count)||0);likes[k]=Array.from({length:n},(_,i)=>x.viewer_loved&&i===0?me:'cloud-like-'+i)});write(LIKES,likes)}}feedLastSync=Date.now();if(document.body.classList.contains('f2s-feed-exclusive')){if(!page.contains(document.activeElement)&&Date.now()>feedScrollHoldUntil&&page.scrollTop<80)render()}else{try{const h=markup();if(h!==lastHtml){page.innerHTML=h;lastHtml=h;bind()}}catch(_){}}}catch(e){console.warn('[F2S Feed] Supabase sync failed:',e.message||e);feedLastSync=Date.now();if(document.body.classList.contains('f2s-feed-exclusive'))feedToast('Could not sync community Feed. Check that the F2S Feed migration has been run.')}finally{feedSyncing=false}}
+ async function loadSupabaseFeed(force){if(!window.f2sSupabase||feedSyncing||(!force&&Date.now()-feedLastSync<12000))return;feedSyncing=true;try{const session=await feedSession();feedUserId=session?.user?.id||null;feedProfile=null;feedAdmin=false;if(session){const [pr,ar]=await Promise.all([window.f2sSupabase.from('f2s_member_profiles').select('display_name,f2s_id,group_name').eq('user_id',session.user.id).maybeSingle(),window.f2sSupabase.rpc('f2s_is_app_admin')]);if(!pr.error&&pr.data)feedProfile={name:pr.data.display_name||'F2Sian',id:pr.data.f2s_id||'',group:pr.data.group_name||'F2sians'};feedAdmin=!ar.error&&ar.data===true;if(feedAdmin)await migrateLegacyAdminComposerPosts(session);}const r=session?await window.f2sSupabase.rpc('get_f2s_community_posts'):{data:[]};if(r.error)throw r.error;const rows=Array.isArray(r.data)?r.data:[];remoteCommunityPosts=rows.map(x=>({id:String(x.id),type:['update','question','voice','teli','vote','simple'].includes(String(x.post_type||'').toLowerCase())?String(x.post_type).toLowerCase():'voice',name:x.anonymous?'Anonymous F2Sian':(String(x.author_name??x.user_name??x.name??'').trim()||'F2Sian'),idText:x.anonymous?'':String(x.author_f2s_id??x.f2s_id??x.id_text??''),groupName:x.group_name||'',text:x.body||'',createdAt:x.created_at||'',updatedAt:x.updated_at||'',anonymous:!!x.anonymous,pinned:!!x.pinned,source:x.post_type==='update'?'Official F2S Announcement':'Community post',ownerKey:x.is_mine?profile().key:'__remote_other__',cloud:true}));const feedEngagementPosts=getPosts().filter(p=>p.cloud||p.editorial||/^(voice-static-|qna-static-|voice-editorial-|qna-editorial-)/.test(String(p.id))||/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(String(p.id)));const keyMap={};feedEngagementPosts.forEach(p=>{const displayKey=String(p.id),dbKey=displayKey.replace(/^(?:qna|voice)-editorial-/,'').replace(/^(?:qna|voice)-static-/,'');if(dbKey)keyMap[dbKey]=displayKey});const keys=[...new Set(Object.keys(keyMap))];if(keys.length){const eng=await window.f2sSupabase.rpc('get_f2s_feed_engagement',{p_post_keys:keys});if(!eng.error&&Array.isArray(eng.data)){const likes=read(LIKES,{}),answers=read(ANS,{}),me=profile().key;eng.data.forEach(x=>{const dbKey=String(x.post_key),key=keyMap[dbKey]||dbKey,n=Math.max(0,Number(x.like_count)||0),viewer=!!x.viewer_loved;likes[key]=Array.from({length:n},(_,i)=>viewer&&i===0?me:'cloud-like-'+i);answers[key]=(Array.isArray(x.comments)?x.comments:[]).map(c=>({commentId:c.id,name:c.author_name||'F2Sian',id:c.author_f2s_id||'',memberLabel:!String(c.author_f2s_id||'').trim()&&String(c.author_name||'').trim().toLowerCase()!=='anonymous f2sian',text:c.body||'',createdAt:c.created_at||'',ownerKey:c.is_mine?me:'__remote_other__',cloud:true}));});write(LIKES,likes);write(ANS,answers)}}let sharedLocalPosts=getPosts().filter(p=>p.systemGeneratedDaily||p.officialF2S).map(p=>String(p.id));sharedLocalPosts=[...new Set(sharedLocalPosts.flatMap(k=>{const t='f2s-daily-teli-';if(!k.startsWith(t))return [k];const base=Date.parse(k.slice(t.length)+'T12:00:00Z'),out=[];for(let w=0;w<52;w++){const d=new Date(base-w*604800000),x=d.toISOString().slice(0,10);out.push(t+x);if(d.getUTCDay()===3)out.push('f2s-daily-dhikr-'+x)}return out}))];if(sharedLocalPosts.length){const sr=await window.f2sSupabase.rpc('get_f2s_system_post_reactions',{p_post_keys:sharedLocalPosts});if(!sr.error&&Array.isArray(sr.data)){const likes=read(LIKES,{}),me=profile().key;sharedLocalPosts.forEach(k=>{if(k.startsWith('f2s-daily-'))delete likes[k]});sr.data.forEach(x=>{const k=String(x.post_key),n=Math.max(0,Number(x.like_count)||0);likes[k]=Array.from({length:n},(_,i)=>x.viewer_loved&&i===0?me:'cloud-like-'+i)});write(LIKES,likes)}}feedLastSync=Date.now();if(document.body.classList.contains('f2s-feed-exclusive')){if(!page.contains(document.activeElement)&&Date.now()>feedScrollHoldUntil&&page.scrollTop<80)render()}else{try{const h=markup();if(h!==lastHtml){page.innerHTML=h;lastHtml=h;bind()}}catch(_){}}}catch(e){console.warn('[F2S Feed] Supabase sync failed:',e.message||e);feedLastSync=Date.now();if(document.body.classList.contains('f2s-feed-exclusive'))feedToast('Could not sync community Feed. Check that the F2S Feed migration has been run.')}finally{feedSyncing=false}}
  async function refreshCommunityPostsAfterMutation(){const sb=window.f2sSupabase;if(!sb)throw Error('Supabase client is not initialized.');const r=await sb.rpc('get_f2s_community_posts');if(r.error)throw r.error;if(!Array.isArray(r.data))throw Error('Feed refresh returned an unexpected response.');remoteCommunityPosts=r.data.map(x=>({id:String(x.id),type:['update','question','voice','teli','vote','simple'].includes(String(x.post_type||'').toLowerCase())?String(x.post_type).toLowerCase():'voice',name:x.anonymous?'Anonymous F2Sian':(String(x.author_name??x.user_name??x.name??'').trim()||'F2Sian'),idText:x.anonymous?'':String(x.author_f2s_id??x.f2s_id??x.id_text??''),groupName:x.group_name||'',text:x.body||'',createdAt:x.created_at||'',updatedAt:x.updated_at||'',anonymous:!!x.anonymous,pinned:!!x.pinned,source:x.post_type==='update'?'Official F2S Announcement':'Community post',ownerKey:x.is_mine?profile().key:'__remote_other__',cloud:true}));feedLastSync=Date.now();render();} 
  async function cloudCreatePost(type,body,anonymous,pinned){const sb=window.f2sSupabase,session=await requireFeedAccount();if(!session)throw Error('No active F2S account session.');const isUpdate=type==='update';let q;if(isUpdate){const admin=await sb.rpc('f2s_is_app_admin');if(admin.error||admin.data!==true){feedToast('Only an F2S admin can publish official updates.');throw Error('Only an F2S admin can publish official updates.')}const p=feedProfile||{name:'F2Sian',id:'',group:'F2sians'};q=await sb.from('f2s_community_posts').insert({author_id:session.user.id,author_name:p.name||'F2Sian',author_f2s_id:p.id||'',group_name:p.group||'F2sians',post_type:'update',body,anonymous:false,pinned:!!pinned,visibility:'published'});}else{const p=feedProfile||profile();q=await sb.rpc('f2s_create_community_post_v2',{p_post_type:type,p_body:body,p_anonymous:!!anonymous,p_f2s_name:String(p.name||'').trim(),p_group_name:String(p.group||'F2sians').trim()||'F2sians',p_ypt_username:String(p.ypt||'').trim()});}if(q.error)throw q.error;const created=(q.data&&typeof q.data==='object')?q.data:{};const newId=created.id?String(created.id):'';try{await refreshCommunityPostsAfterMutation()}catch(refreshErr){console.warn('[F2S Feed] post saved but refresh failed:',refreshErr?.message||refreshErr)}if(newId&&!remoteCommunityPosts.some(x=>String(x.id)===newId)){remoteCommunityPosts.unshift({id:newId,type:type==='question'?'question':'voice',name:anonymous?'Anonymous F2Sian':(feedProfile?.name||p.name||'F2Sian'),idText:anonymous?'':(feedProfile?.id||p.id||''),groupName:feedProfile?.group||p.group||'F2sians',text:body,createdAt:new Date().toISOString(),anonymous:!!anonymous,pinned:false,source:'Community post',ownerKey:profile().key,cloud:true})}filter='all';render();if(newId){requestAnimationFrame(()=>page.querySelector(`[data-feed-post=\"${CSS.escape(newId)}\"]`)?.scrollIntoView({behavior:'smooth',block:'start'}))}return newId;}
  async function f2sDatabasePostKey(postKey){let key=String(postKey??'').trim();const uuid=key.match(/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i);if(uuid)key=uuid[0];if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(key))throw Error('This item has no valid Supabase UUID. Refresh the Feed and try again.');return key;}
@@ -33128,7 +33132,7 @@ window.__f2sMaleStudyNames=["Short crop", "Topi", "Side part", "Undercut", "Curl
   try{const au=await s.auth.getUser();me=au?.data?.user?.id||me}catch(_){}
   if(me&&!Object.keys(mine).length)mine=readLocal();
   try{const r=await s.from(DAYS_TABLE).select('user_id,day,avatar').eq('day',todayKey());if(!r.error&&Array.isArray(r.data)){todayRemote=new Map(r.data.map(x=>[String(x.user_id),Number(x.avatar)||0]))}}catch(_){}
-  try{if(me){const r=await s.from(DAYS_TABLE).select('day,avatar').eq('user_id',me);if(!r.error&&Array.isArray(r.data)){const o={};r.data.forEach(x=>{o[String(x.day).slice(0,10)]=Number(x.avatar)||0});mine=o;saveLocal()}}}catch(_){}
+  try{if(me){const r=await s.from(DAYS_TABLE).select('day,avatar').eq('user_id',me);if(!r.error&&Array.isArray(r.data)){const o={};r.data.forEach(x=>{o[String(x.day).slice(0,10)]=Number(x.avatar)||0});const done='f2s_dayoff_synced_v2:'+me;if(!localStorage.getItem(done)){const add=Object.entries(Object.assign({},readLocal(),mine)).filter(([d])=>d>=todayKey()&&o[d]==null);let ok=true;if(add.length){const up=await s.from(DAYS_TABLE).upsert(add.map(([d,v])=>({user_id:me,day:d,avatar:v})),{onConflict:'user_id,day'});ok=!up.error;add.forEach(([d,v])=>{o[d]=v});if(ok&&o[todayKey()]!=null){todayRemote.set(String(me),o[todayKey()]);send('dayoff',{user_id:String(me),day:todayKey(),variant:o[todayKey()]})}}if(ok)localStorage.setItem(done,'1')}mine=o;saveLocal()}}}catch(_){}
   try{const r=await s.from(WARN_TABLE).select('id,user_id,group_id,reason,created_at').is('cleared_at',null).order('created_at',{ascending:false});if(!r.error&&Array.isArray(r.data)){const m=new Map();r.data.forEach(x=>{if(!x.group_id)return;const k=x.group_id+'|'+x.user_id;if(!m.has(k))m.set(k,x)});warned=m}}catch(_){}
   await loadRoles();
   await loadProgress();
@@ -33254,7 +33258,7 @@ window.__f2sMaleStudyNames=["Short crop", "Topi", "Side part", "Undercut", "Curl
   const s=sb();let remote=true;
   try{if(s&&me){const r=await s.from(DAYS_TABLE).upsert({user_id:me,day:date,avatar:variant},{onConflict:'user_id,day'});if(r.error)throw r.error}else remote=false}catch(e){remote=false;console.warn('[F2S day off] not saved to server',e)}
   if(date===todayKey()){todayRemote.set(uid(),variant);send('dayoff',{user_id:uid(),day:date,variant})}
-  notify();return {remote};
+  notify();try{window.dispatchEvent(new CustomEvent('f2s-study-avatar-changed'))}catch(_){}return {remote};
  }
  async function removeDayOff(date){
   if(date<todayKey())throw new Error('Past dates cannot be changed.');
@@ -33262,7 +33266,7 @@ window.__f2sMaleStudyNames=["Short crop", "Topi", "Side part", "Undercut", "Curl
   const s=sb();
   try{if(s&&me){const r=await s.from(DAYS_TABLE).delete().eq('user_id',me).eq('day',date);if(r.error)throw r.error}}catch(e){console.warn('[F2S day off] remove failed on server',e)}
   if(date===todayKey()){todayRemote.delete(uid());send('dayoff',{user_id:uid(),day:date,variant:null})}
-  notify();
+  notify();try{window.dispatchEvent(new CustomEvent('f2s-study-avatar-changed'))}catch(_){}
  }
  async function isAdmin(){
   if(window.__f2sIsAdmin===true||window.f2sIsAdmin===true||document.body.classList.contains('f2s-admin')||document.body.dataset.f2sAdmin==='true')return true;
@@ -33396,7 +33400,7 @@ window.__f2sMaleStudyNames=["Short crop", "Topi", "Side part", "Undercut", "Curl
    const id=String(p?.user_id||'');let v=null,off=false;if(id&&id===uid())applyRootAc();
    if(id&&id===uid()&&mine[todayKey()]!=null){v=mine[todayKey()];off=true}
    if(!off&&id&&todayRemote.has(id)){v=todayRemote.get(id);off=true}
-   if(!off&&(p?.day_off||p?.dayoff||p?.is_day_off||p?.activity==='dayoff')){off=true;const pv=Number(p?.dayoff_variant);v=Number.isInteger(pv)&&pv>=0&&pv<18?pv:null}
+   if(!off&&(p?.day_off||p?.dayoff||p?.is_day_off||p?.activity==='dayoff')){off=true;const pv=Number(p?.dayoff_variant);v=Number.isInteger(pv)&&pv>=0&&pv<=40?pv:null}
    let color=null;if(id&&id===uid())color=ownColor();else if(p?.av_color!=null){const c=Number(p.av_color);if(Number.isInteger(c)&&c>=0&&c<8)color=c}
    let study=null;if(id&&id===uid())study=ownStudy();else if(p?.study_avatar!=null){const sv=Number(p.study_avatar);if(Number.isInteger(sv)&&sv>=0&&sv<24){study=sv;if(id)remoteStudy.set(id,sv)}else if(id)remoteStudy.delete(id)}else if(id&&p?.updated_at)remoteStudy.delete(id);
    let scol=null;if(id&&id===uid())scol=ownStudyColor();else if(p?.study_color!=null){const c2=Number(p.study_color);if(Number.isInteger(c2)&&c2>=1&&c2<SC_PAL.length)scol=c2}
@@ -33409,7 +33413,8 @@ window.__f2sMaleStudyNames=["Short crop", "Topi", "Side part", "Undercut", "Curl
   bar(p,gid){return gid?barHtml(partsFor(p),groupPart(p?.user_id,gid,todayKey())):''},
   dayBar(p,gid,day){return barHtml(p.prog?{t5:p.prog.t5,man:p.prog.man}:null,groupPart(p.user_id,gid,day))},
   corner(p,gid){const r=roleOf(p?.user_id,gid);return gid&&ROLE_LABEL[r]?'<span class="f2s-av-role '+r+'">'+ROLE_LABEL[r]+'</span>':''},
-  presenceExtras(){const v=mine[todayKey()],o={},c=ownColor();try{const q=window.__f2sDailyBreakdownToday?.();if(q){o.task_t5=q.t5;o.task_man=q.man}}catch(_){}if(c!=null)o.av_color=c;{const st=ownStudy();if(st!=null)o.study_avatar=st}{const sc=ownStudyColor();if(sc!=null)o.study_color=sc}if(v!=null){o.day_off=true;o.dayoff_variant=v}else{const wv=wellnessOwn();if(wv!=null)o.wellness_variant=wv}return o},
+  resetWl(){wlC={k:'',o:{}};applyRootAc();notify()},
+  presenceExtras(){const v=mine[todayKey()],o={},c=ownColor();try{const q=window.__f2sDailyBreakdownToday?.();if(q){o.task_t5=q.t5;o.task_man=q.man}}catch(_){}if(c!=null)o.av_color=c;{const st=ownStudy();if(st!=null)o.study_avatar=st}{const sc=ownStudyColor();if(sc!=null)o.study_color=sc}o.day_off=v!=null;o.dayoff_variant=v!=null?v:null;if(v==null){const wv=wellnessOwn();if(wv!=null)o.wellness_variant=wv}return o},
   hasDayOff:d=>mine[d]!=null,
   roleOf:(id,gid)=>roleOf(id,gid),isWarned:(id,gid)=>warned.has(gid+'|'+id),warn:(g,t,on,r)=>setWarning(g,t,on,r),kick:(g,t)=>kickMember(g,t),setServerRole:(g,t,r)=>setRoleServer(g,t,r).catch(()=>{}),
   calendarButtonHtml(sel){if(!sel||sel<todayKey())return '';return '<button class="f2s-ch-btn" id="f2sDayOffBtn" type="button">'+(mine[sel]!=null?'\u263E Day off set':'\u263E Day off')+'</button>'},
@@ -35515,7 +35520,7 @@ function egRenderDay(k,d){
   host.__order=null;
   host.innerHTML=people.map(p=>{
    const act=p.off?'dayoff':'break',idle=p.off||!(p.secs>0),id=String(p.user_id||'');
-   const v=(Number.isInteger(p.variant)&&p.variant>=0&&p.variant<18)?p.variant:null;
+   const v=(Number.isInteger(p.variant)&&p.variant>=0&&p.variant<=40)?p.variant:null;
    const bar=window.__f2sFlags?.dayBar(p,gid,k)||'';
    const pp={user_id:p.user_id,f2s_id:p.f2s_id};
    const tx=fmt(p.secs).replace(/^0(\d:)/,'$1');
@@ -38320,7 +38325,7 @@ body:has(#f2sStudySystemPage.f2ss-running) .f2ss-floating-fab{display:none!impor
   }
 
   /* Change this link if the APK is hosted somewhere else (e.g. a GitHub Release or Drive direct link) */
-  var APK_URL = 'https://github.com/fajr2success/F2S/releases/latest/download/F2S.apk';
+  var APK_URL = 'https://github.com/Sadek-Ahmed-Raj/f2s-app/releases/latest/download/F2S.apk';
   var KEY = 'f2s_blocker_v1';
   function load() {
     try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { enabled: !!o.enabled, allowed: Array.isArray(o.allowed) ? o.allowed : [] }; }
@@ -39998,7 +40003,7 @@ html body .pfs .f2s-profile-form-actions .f2s-ch-btn,html body .pfs .pfs-logout{
 </style>
 <script id="f2s-invite">
 (()=>{
-const SITE=location.protocol.startsWith('http')&&location.hostname.endsWith('.github.io')?location.origin+location.pathname:'https://fajr2success.cc.cd/',APK='https://github.com/fajr2success/F2S/releases/latest/download/F2S.apk',KEY='f2s_pending_join';
+const SITE=location.protocol.startsWith('http')&&location.hostname.endsWith('.github.io')?location.origin+location.pathname:'https://fajr2success.github.io/F2S/',APK='https://github.com/Sadek-Ahmed-Raj/f2s-app/releases/latest/download/F2S.apk',KEY='f2s_pending_join';
 function sheet(html){const d=document.createElement('div');d.className='f2s-inv';d.innerHTML='<div>'+html+'<button type="button" class="b" data-x>Close</button></div>';d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});document.body.appendChild(d);return d}
 window.__f2sShowInvite=(id,name)=>{
  const link=SITE+'?join='+encodeURIComponent(id);
@@ -42436,6 +42441,196 @@ let busy=false;const gate=async()=>{if(busy||!sb())return;busy=true;try{const r=
 new MutationObserver(()=>{if(menu.classList.contains('open'))gate()}).observe(menu,{attributes:true,attributeFilter:['class']});
 window.__f2sTools={reportDialog,reportsPage,adminPage};
 })();
+</script>
+<script id="f2s-avatar-sync-v1">
+(function(){
+ var T='f2s_avatar_prefs',prefs=new Map(),me=null,ready=false,last='',wrapped=false;
+ var today=function(){return String(window.__f2sServerDate||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})).slice(0,10)};
+ var K=function(k){return k+':'+me};
+ function own(){var x=window.__f2sFlags.presenceExtras(),w=x.wellness_variant;return {study_avatar:x.study_avatar==null?null:x.study_avatar,study_color:x.study_color==null?null:x.study_color,wellness_day:w==null?null:today(),wellness_variant:w==null?null:w}}
+ function wrap(){
+  var F=window.__f2sFlags;if(!F||wrapped)return;wrapped=true;var orig=F.flagsFor;
+  F.flagsFor=function(p,gid){
+   var r=p&&prefs.get(String(p.user_id));
+   if(r&&String(p.user_id)!==me&&!p.updated_at){var q=Object.assign({},p);
+    ['study_avatar','study_color'].forEach(function(k){if(q[k]==null&&r[k]!=null)q[k]=r[k]});
+    if(q.wellness_variant==null&&r.wellness_day===today())q.wellness_variant=r.wellness_variant;p=q}
+   return orig.call(this,p,gid)};
+ }
+ function restore(r){
+  var put=function(k,v){if(v==null)localStorage.removeItem(K(k));else localStorage.setItem(K(k),String(v))};
+  put('f2s_study_avatar_v1',r.study_avatar);put('f2s_study_avatar_color_v1',r.study_color);
+  var w={};try{w=JSON.parse(localStorage.getItem(K('f2s_wellness_v1'))||'{}')}catch(_){}
+  if(r.wellness_day===today())w[today()]=r.wellness_variant;else delete w[today()];
+  localStorage.setItem(K('f2s_wellness_v1'),JSON.stringify(w));window.__f2sFlags.resetWl();
+ }
+ async function push(){
+  if(!ready||!me)return;var o=own(),j=JSON.stringify(o);if(j===last)return;
+  var r=await window.f2sSupabase.from(T).upsert(Object.assign({user_id:me,updated_at:new Date().toISOString()},o));
+  if(r.error)console.warn('[F2S avatar sync]',r.error.message);else last=j;
+ }
+ async function load(){
+  try{
+   var s=window.f2sSupabase;if(!s||!window.__f2sFlags||document.hidden)return;wrap();
+   var a=await s.auth.getSession(),id=a.data.session&&a.data.session.user.id;if(!id)return;
+   if(id!==me){me=id;ready=false;last=''}
+   if(ready)await push();
+   var r=await s.from(T).select('user_id,study_avatar,study_color,wellness_day,wellness_variant').limit(1000);if(r.error)throw r.error;
+   prefs=new Map(r.data.map(function(x){return [String(x.user_id),x]}));
+   var mine=prefs.get(me);
+   if(!ready){if(mine){restore(mine);last=JSON.stringify(own())}ready=true;await push()}
+   window.__f2sGroupsRenderPeople&&window.__f2sGroupsRenderPeople();
+  }catch(e){console.warn('[F2S avatar sync]',e)}
+ }
+ addEventListener('f2s-study-avatar-changed',function(){push().catch(function(){})});
+ setTimeout(load,2500);setInterval(load,60000);
+ document.addEventListener('visibilitychange',load);
+})();
+</script>
+
+<style id="f2s-desktop-home-header-v1">
+/* Desktop only. Delete this block and the script below to revert the layout. */
+#dkHomeLinks{display:none}
+@media (min-width:1000px){
+/* no Home tab in the main menu (More > Home stays) */
+html body #f2sGlobalNav#f2sGlobalNav#f2sGlobalNav button[data-dest="home"]{display:none!important}
+
+/* sign-in screen: centred when the page has no left sidebar */
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell:not(:has(.f2s-ch-primary-nav)):not(:has(.f2s-profile-premium)){padding-left:32px!important;padding-right:32px!important}
+html body .f2s-feed-auth-gate{align-items:center}
+
+/* More: compact dropdown under its button */
+html body #f2sMoreMenu#f2sMoreMenu#f2sMoreMenu{top:72px!important;bottom:auto!important;left:auto!important;width:340px!important;max-height:calc(100vh - 88px)!important;overflow-y:auto!important;padding:14px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:16px!important;background:#0d1310!important;box-shadow:0 24px 60px rgba(0,0,0,.6)!important}
+html body #f2sMoreMenu#f2sMoreMenu#f2sMoreMenu.open{gap:6px}
+html body #f2sMoreMenu#f2sMoreMenu#f2sMoreMenu :is(.f2s-more-community-trigger,.f2s-more-install-item,.f2s-more-admin-item,.f2s-coming-soon-item){min-height:50px;padding:7px 10px;border-color:transparent!important;border-radius:10px!important;background:transparent!important}
+html body #f2sMoreMenu#f2sMoreMenu#f2sMoreMenu :is(.f2s-more-community-trigger,.f2s-more-install-item,.f2s-more-admin-item,.f2s-coming-soon-item):hover{background:rgba(255,255,255,.06)!important}
+}
+@media (min-width:1100px){
+/* Home: old "A to Z" header gone, links live in the main header instead of the bell */
+html body #root .site-header{display:none!important}
+html.f2s-dk-home body #dkTopActions .dk-bell{display:none!important}
+html.f2s-dk-home body #dkHomeLinks{display:flex;gap:6px;align-items:center}
+html body #dkHomeLinks a{width:34px!important;height:34px!important;flex:0 0 34px}
+html.f2s-dk-home body #f2sGlobalNav#f2sGlobalNav#f2sGlobalNav{right:calc(var(--dk-act-w,250px) + 30px)!important}
+/* ticker fixed right below the main header, Home only */
+html body #root .f2s-header-highlight-ticker{display:none!important}
+html.f2s-dk-home body #root .f2s-header-highlight-ticker{display:block!important;position:fixed!important;top:64px!important;left:var(--f2s-sw,240px)!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;z-index:100050!important;background:#0d0a06!important}
+html.f2s-dk-home body #root .site-shell{padding-top:calc(var(--f2s-tick-h,56px) + 16px)!important}
+}
+@media (min-width:1200px){
+/* profile card: status gets the free width, details sit beside it */
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-ch-wrap.f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:24px}
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-ch-wrap.f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl>div:first-child :is(dd,dd *){max-width:none!important;width:auto!important}
+}
+</style>
+<script id="f2s-desktop-home-header-v1-js">
+(function(){
+ var mq=window.matchMedia('(min-width:1100px)'),root=document.documentElement;
+ var OTHER=['f2s-feed-exclusive','f2s-study-system-open','f2s-education-groups-open','f2s-challenge-open','f2s-board-page','f2s-board-exclusive'];
+ function sync(){
+  var a=document.querySelector('#f2sGlobalNav button[data-dest].active'),d=a?a.getAttribute('data-dest'):'home';
+  var home=mq.matches&&(d==='home'||d==='more')&&!OTHER.some(function(c){return document.body.classList.contains(c)});
+  root.classList.toggle('f2s-dk-home',home);
+  if(!home)return;
+  var acts=document.getElementById('dkTopActions'),links=document.querySelectorAll('.site-header a');
+  if(acts&&links.length&&!document.getElementById('dkHomeLinks')){
+   var box=document.createElement('div');box.id='dkHomeLinks';
+   links.forEach(function(l){var c=l.cloneNode(true);c.setAttribute('aria-label',l.title);box.appendChild(c)});
+   acts.insertBefore(box,acts.firstChild);
+  }
+  var t=document.querySelector('.f2s-header-highlight-ticker');
+  if(t&&t.offsetHeight)root.style.setProperty('--f2s-tick-h',t.offsetHeight+'px');
+ }
+ addEventListener('click',function(){setTimeout(sync,60)},true);
+ addEventListener('popstate',function(){setTimeout(sync,60)});
+ addEventListener('resize',sync);
+ setInterval(sync,350);
+})();
+</script>
+<style id="f2s-login-fix">
+html.f2s-guest body :is(.dk-bell,.f2s-notify-wrap,.f2s-notify-bell,button[aria-label^="Notification"]){display:none!important}
+@media (min-width:1000px){
+html body .f2s-ch-login.f2s-ch-login.f2s-ch-login{position:relative;box-sizing:border-box;width:min(940px,100%)!important;max-width:940px!important;min-height:480px;margin:32px auto!important;padding:44px 44px 44px 484px!important}
+html body .f2s-ch-login.f2s-ch-login.f2s-ch-login::before{display:none}
+html body .f2s-ch-login.f2s-ch-login>:is(.f2s-ch-kicker,h1,h1+p){position:absolute;left:44px;width:370px;margin:0!important}
+html body .f2s-ch-login.f2s-ch-login>.f2s-ch-kicker{top:56px}
+html body .f2s-ch-login.f2s-ch-login>h1{top:90px;font-size:38px!important}
+html body .f2s-ch-login.f2s-ch-login>h1+p{top:200px;font-size:15px}
+html body .f2s-ch-login.f2s-ch-login>form{margin-top:0}
+}
+</style>
+<script id="f2s-login-fix-js">
+(function(){
+ var root=document.documentElement,seen=null,bound=false;
+ root.classList.add('f2s-guest');
+ function auth(){
+  var sb=window.f2sSupabase;if(bound||!sb||!sb.auth)return;bound=true;
+  sb.auth.onAuthStateChange(function(e,s){root.classList.toggle('f2s-guest',!s)});
+ }
+ function top(el){
+  for(var n=el;n;n=n.parentElement)n.scrollTop=0;
+  window.scrollTo(0,0);
+ }
+ function check(){
+  auth();
+  var el=document.querySelector('.f2s-ch-login');
+  if(el&&el!==seen){top(el);requestAnimationFrame(function(){top(el)});setTimeout(function(){top(el)},300)}
+  seen=el;
+ }
+ new MutationObserver(check).observe(root,{childList:true,subtree:true});
+ setInterval(auth,1000);check();
+})();
+</script>
+<style id="f2s-desktop-tiers">
+@media (min-width:1000px){
+/* sign-in card: fits the window */
+html body .f2s-ch-login.f2s-ch-login.f2s-ch-login{width:min(880px,100%)!important;max-width:880px!important;min-height:0;margin:clamp(8px,3vh,40px) auto!important;padding:clamp(18px,3.4vh,36px) 36px clamp(18px,3.4vh,36px) 448px!important}
+html body .f2s-ch-login.f2s-ch-login>:is(.f2s-ch-kicker,h1,h1+p){left:36px;width:360px}
+html body .f2s-ch-login.f2s-ch-login>h1{font-size:32px!important}
+html body .f2s-ch-login.f2s-ch-login>h1+p{top:184px;font-size:13.5px}
+html body .f2s-ch-login.f2s-ch-login .f2s-ch-login-form{margin-top:0!important;gap:8px}
+html body .f2s-ch-login.f2s-ch-login input{min-height:40px!important;height:40px}
+/* small desktop: page width */
+html body :is(.f2s-board-page-wrap,.f2s-ch-wrap){box-sizing:border-box;width:100%;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
+/* T5: weekly left, daily right */
+html body [data-board-panel="t5"].active{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+html body [data-board-panel="t5"] .f2s-t5-subnav{display:none!important}
+html body [data-board-panel="t5"] [data-t5-panel]{display:block!important;min-width:0;margin:0!important}
+html body [data-board-panel="t5"] [data-t5-panel="weekly"]{grid-column:1;grid-row:1}
+html body [data-board-panel="t5"] [data-t5-panel="daily"]{grid-column:2;grid-row:1}
+html body [data-board-panel="t5"] .t5w37-premium-board :is(.t5w37-board-columns,.t5w37-board-row){grid-template-columns:26px minmax(0,1fr) 62px 34px 70px 26px!important;gap:5px!important}
+}
+/* full screen / large desktop */
+@media (min-width:1440px){
+html body :is(.f2s-board-page-wrap,.f2s-ch-wrap){max-width:1360px!important}
+html body [data-board-panel="t5"].active{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+html body [data-board-panel="t5"] .t5w37-premium-board :is(.t5w37-board-columns,.t5w37-board-row){grid-template-columns:32px minmax(0,1fr) 76px 44px 88px 34px!important;gap:8px!important}
+}
+</style>
+<style id="f2s-desktop-fix-3">
+@media (min-width:1000px){
+/* T5: weekly left, daily right; both sidebar items selected */
+html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-board-panel="t5"].active{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;align-items:start}
+html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-board-panel="t5"] .f2s-t5-subnav{display:flex!important}
+html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-board-panel="t5"] [data-t5-panel]{display:block!important;grid-row:1;min-width:0;width:auto!important}
+html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-t5-panel="weekly"]{grid-column:1}
+html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage [data-t5-panel="daily"]{grid-column:2}
+html body #f2sBoardExclusivePage#f2sBoardExclusivePage#f2sBoardExclusivePage .f2s-t5-subnav button[data-t5-view]{background:rgba(139,216,181,.1)!important;border-color:rgba(160,200,178,.25)!important;color:#eef7f1!important}
+/* profile card: status fills the gap before institution / department */
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:14px 24px!important}
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl>div:first-child{grid-column:1;grid-row:1/span 2}
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-profile-premium .f2s-profile-cover .f2s-dk-about dl>div:not(:first-child){grid-column:2}
+html body #f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell#f2sChallengeShell .f2s-profile-premium .f2s-profile-cover .f2s-dk-about dd{max-width:none!important;width:auto!important;text-align:left!important}
+}
+</style>
+<script id="f2s-more-gate">
+window.addEventListener('click',function(e){
+ if(!document.documentElement.classList.contains('f2s-guest'))return;
+ var b=e.target.closest&&e.target.closest('#f2sGlobalNav button');
+ if(!b||!(b.dataset.dest==='more'||/^\s*More\s*$/.test(b.textContent)))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var p=document.querySelector('#f2sGlobalNav button[data-dest="profile"]');if(p)p.click();
+},true);
 </script>
 </body>
 
